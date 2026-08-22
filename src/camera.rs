@@ -1,9 +1,7 @@
 use avian2d::prelude::LinearVelocity;
 use bevy::{
-    asset::RenderAssetUsages,
     camera::{RenderTarget, Viewport},
     prelude::*,
-    render::render_resource::{TextureDimension, TextureFormat, TextureUsages},
     window::WindowResized,
 };
 use bevy_ecs_tiled::prelude::TiledParallaxCamera;
@@ -145,28 +143,20 @@ fn set_camera_viewports(
     }
 }
 
+// When the player finishes the camera will focus a far away point
+// and lose its FocusOnPlayer component
 fn set_camera_to_race_over(
     player_finished: On<PlayerFinished>,
+    mut commands: Commands,
     camera_query: Query<
-        (&mut RenderTarget, &FocusOnPlayer),
+        (Entity, &mut Transform, &FocusOnPlayer),
         (With<InGameCamera>, Without<MenuCamera>),
     >,
-    mut images: ResMut<Assets<Image>>,
 ) {
-    for (mut render_target, focused_player) in camera_query {
+    for (entity, mut transform, focused_player) in camera_query {
         if focused_player.0 == player_finished.0 {
-            let mut image = Image::new_uninit(
-                default(),
-                TextureDimension::D2,
-                TextureFormat::Bgra8UnormSrgb,
-                RenderAssetUsages::all(),
-            );
-            image.texture_descriptor.usage = TextureUsages::TEXTURE_BINDING
-                | TextureUsages::COPY_DST
-                | TextureUsages::RENDER_ATTACHMENT;
-            let image_handle = images.add(image);
-
-            *render_target = RenderTarget::Image(image_handle.clone().into());
+            commands.entity(entity).remove::<FocusOnPlayer>();
+            transform.translation = Vec3::new(-7000.0, -7000.0, transform.translation.z);
         }
     }
 }

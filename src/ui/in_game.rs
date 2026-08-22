@@ -6,6 +6,7 @@ use bevy::ecs::{
     component::Component,
     entity::Entity,
     name::Name,
+    observer::On,
     query::With,
     system::{Commands, Query, Res},
 };
@@ -22,6 +23,7 @@ use bevy_ui::UiTargetCamera;
 use crate::camera::FocusOnPlayer;
 use crate::camera::InGameCamera;
 use crate::car::GameProgression;
+use crate::gameplay::PlayerFinished;
 use crate::{
     car::{Car, RaceProgression},
     gameplay::TimeSinceStart,
@@ -42,9 +44,13 @@ impl Plugin for InGameUiPlugin {
                 update_total_time_display,
             )
                 .run_if(in_state(PlayingState::Racing)),
-        );
+        )
+        .add_observer(despawn_gameplay_ui);
     }
 }
+
+#[derive(Component)]
+struct InGameUi;
 
 #[derive(Component)]
 struct CurrentTurnDisplay;
@@ -65,6 +71,7 @@ pub fn setup_gameplay_ui(
     for (index, (camera, focused_player)) in camera_query.iter().enumerate() {
         commands.spawn((
             Name::new(format!("gameplay ui {}", camera)),
+            InGameUi,
             UiTargetCamera(camera),
             Node {
                 top: Val::Px((index / 2) as f32),
@@ -102,6 +109,18 @@ pub fn setup_gameplay_ui(
             FocusOnPlayer(focused_player.0),
             DespawnOnExit(PlayingState::Racing),
         ));
+    }
+}
+
+fn despawn_gameplay_ui(
+    player_finished: On<PlayerFinished>,
+    mut commands: Commands,
+    ui_query: Query<(Entity, &FocusOnPlayer), With<InGameUi>>,
+) {
+    for (entity, focused_player) in ui_query {
+        if focused_player.0 == player_finished.0 {
+            commands.entity(entity).despawn();
+        }
     }
 }
 
