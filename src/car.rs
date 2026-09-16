@@ -613,9 +613,7 @@ fn accelerate(
     >,
     time: Res<Time>,
 ) {
-    println!("zebi");
     if let Ok((mut velocity, transform, mut state, config)) = query.get_mut(acceleration.context) {
-        println!("{:?}", acceleration);
         let dir = (transform.rotation * Vec3::Y).truncate();
         velocity.0 +=
             Vec2::splat(acceleration.value * config.acceleration * time.delta_secs()) * dir;

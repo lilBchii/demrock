@@ -1,9 +1,5 @@
 use avian2d::prelude::LinearVelocity;
-use bevy::{
-    camera::{RenderTarget, Viewport},
-    prelude::*,
-    window::WindowResized,
-};
+use bevy::{camera::Viewport, prelude::*, window::WindowResized};
 use bevy_ecs_tiled::prelude::TiledParallaxCamera;
 
 use crate::{
