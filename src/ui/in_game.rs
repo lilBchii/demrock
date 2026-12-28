@@ -17,8 +17,8 @@ use bevy::state::condition::in_state;
 use bevy::state::state_scoped::DespawnOnExit;
 
 use bevy::text::TextFont;
-use bevy_ui::px;
-use bevy_ui::UiTargetCamera;
+use bevy::ui::px;
+use bevy::ui::UiTargetCamera;
 
 use crate::camera::FocusOnPlayer;
 use crate::camera::InGameCamera;

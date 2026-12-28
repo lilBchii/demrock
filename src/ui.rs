@@ -1,8 +1,8 @@
 use std::borrow::Cow;
 
+use bevy::ui::auto_directional_navigation::{AutoDirectionalNavigation, AutoDirectionalNavigator};
 use bevy::{input_focus::InputFocus, math::CompassOctant, prelude::*};
 use bevy_enhanced_input::prelude::*;
-use bevy_ui::auto_directional_navigation::{AutoDirectionalNavigation, AutoDirectionalNavigator};
 
 pub mod font;
 pub mod in_game;

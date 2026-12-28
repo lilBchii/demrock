@@ -135,7 +135,7 @@ fn game_over(
         (With<Car>, Without<Finished>),
     >,
     level_query: Query<&NumberOfLaps, With<TiledMap>>,
-    game_mode_query: Single<&GameMode>,
+    game_mode: Single<&GameMode>,
     mut level_serie: Single<&mut ArcadeLevels>,
     mut selected_level: Single<&mut SelectedLevel>,
     // mut next_state: ResMut<NextState<PlayingState>>,
@@ -148,7 +148,7 @@ fn game_over(
     for (entity, progression, mut game_progression, is_grounded) in &mut car_query {
         if progression.current_lap == n_laps.0 + 1 && level_serie.increment_index() {
             // player finished all laps of the race
-            match *game_mode_query {
+            match *game_mode {
                 GameMode::Arcade => {
                     game_progression.incr_n_race();
                     // if level_serie.is_finished() {

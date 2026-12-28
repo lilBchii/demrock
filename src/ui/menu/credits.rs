@@ -1,3 +1,4 @@
+use bevy::ui::{widget::Text, Val};
 use bevy::{
     asset::AssetServer,
     ecs::{
@@ -9,7 +10,6 @@ use bevy::{
     text::TextFont,
 };
 use bevy_enhanced_input::prelude::Complete;
-use bevy_ui::{widget::Text, Val};
 
 use crate::{
     states::Menu,

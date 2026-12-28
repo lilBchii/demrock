@@ -1,3 +1,4 @@
+use bevy::ui::{percent, AlignItems, FlexDirection, JustifyContent, Node, PositionType, Val};
 use bevy::{
     asset::AssetServer,
     ecs::{
@@ -11,7 +12,6 @@ use bevy::{
     state::{state::NextState, state_scoped::DespawnOnExit},
 };
 use bevy_enhanced_input::prelude::Complete;
-use bevy_ui::{percent, AlignItems, FlexDirection, JustifyContent, Node, PositionType, Val};
 
 use crate::{
     gamemodes::SelectedLevel,

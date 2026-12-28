@@ -76,7 +76,7 @@ pub fn update_state(
     _click: On<Complete<ClickUI>>,
     input_focus: Res<InputFocus>,
     action: Query<&MenuAction, With<NavButton>>,
-    mut game_mode_query: Single<(&mut SelectedLevel, &mut ArcadeLevels, &mut GameMode)>,
+    mut level_query: Single<(&mut SelectedLevel, &mut ArcadeLevels, &mut GameMode)>,
     mut next_menu: ResMut<NextState<Menu>>,
     mut next_state: ResMut<NextState<GameState>>,
 ) {
@@ -85,15 +85,15 @@ pub fn update_state(
             match action {
                 MenuAction::Arcade => {
                     let arcade_levels = ArcadeLevels::init();
-                    game_mode_query.0 .0 = arcade_levels.levels[0].clone();
-                    *game_mode_query.1 = arcade_levels;
-                    *game_mode_query.2 = GameMode::Arcade;
+                    level_query.0 .0 = arcade_levels.levels[0].clone();
+                    *level_query.1 = arcade_levels;
+                    *level_query.2 = GameMode::Arcade;
 
                     next_menu.set(Menu::None);
                     next_state.set(GameState::Playing);
                 }
                 MenuAction::Custom => {
-                    *game_mode_query.2 = GameMode::Free;
+                    *level_query.2 = GameMode::Free;
                     next_menu.set(Menu::LevelSelection);
                 }
             };
